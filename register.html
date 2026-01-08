@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册账号 - AI Code Guardian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: { gray: { 900: '#111827', 950: '#0b0f19' } }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-900 text-white font-sans h-screen flex overflow-hidden">
+
+    <!-- Left Side: Form -->
+    <div class="w-full lg:w-1/2 flex flex-col justify-center px-8 lg:px-24 bg-gray-950 relative z-10">
+        <a href="index.html" class="absolute top-8 left-8 flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
+            <i class="ri-arrow-left-line"></i> 返回首页
+        </a>
+
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold mb-2">创建新账号</h1>
+            <p class="text-gray-400">开启您的 AI 智能代码审计之旅，14天免费试用。</p>
+        </div>
+
+        <form action="login.html" class="space-y-5">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">姓氏</label>
+                    <input type="text" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors" placeholder="Wang">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">名字</label>
+                    <input type="text" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors" placeholder="Xiaoming">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-1">工作邮箱</label>
+                <input type="email" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors" placeholder="name@company.com">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-1">设置密码</label>
+                <input type="password" class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors" placeholder="••••••••">
+                <p class="text-xs text-gray-500 mt-1">密码长度至少 8 位，包含字母和数字。</p>
+            </div>
+
+            <div class="flex items-start">
+                <input id="terms" type="checkbox" class="w-4 h-4 border border-gray-600 rounded bg-gray-700 focus:ring-3 focus:ring-indigo-600 ring-offset-gray-800 mt-1">
+                <label for="terms" class="ml-2 text-sm text-gray-400">我已阅读并同意 <a href="#" class="text-indigo-400 hover:underline">服务条款</a> 和 <a href="#" class="text-indigo-400 hover:underline">隐私政策</a>。</label>
+            </div>
+
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 rounded-lg shadow-lg shadow-indigo-500/30 transition-all hover:scale-[1.02]">
+                注册账号
+            </button>
+        </form>
+
+        <p class="mt-8 text-center text-sm text-gray-500">
+            已有账号? <a href="login.html" class="text-indigo-400 hover:text-indigo-300 font-medium">直接登录</a>
+        </p>
+    </div>
+
+    <!-- Right Side: Image/Branding (Hidden on mobile) -->
+    <div class="hidden lg:flex w-1/2 bg-gray-900 relative items-center justify-center overflow-hidden">
+        <!-- Abstract Background -->
+        <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/40 to-gray-900 z-0"></div>
+        <div class="absolute -top-20 -right-20 w-96 h-96 bg-purple-600/30 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-gray-900 to-transparent z-10"></div>
+        
+        <!-- Content -->
+        <div class="relative z-20 max-w-lg px-8">
+            <div class="mb-8">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gray-800 border border-gray-700 text-indigo-400 mb-6 shadow-xl">
+                    <i class="ri-double-quotes-l text-2xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold leading-relaxed">"CodeGuardian 帮助我们的团队在两周内减少了 40% 的技术债务，这简直是代码审查的神器。"</h2>
+            </div>
+            <div class="flex items-center gap-4">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John" class="w-12 h-12 rounded-full border-2 border-indigo-500/50">
+                <div>
+                    <p class="font-bold text-white">David Chen</p>
+                    <p class="text-sm text-gray-400">CTO at TechFlow</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

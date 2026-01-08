@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Guardian - 智能代码评审与优化平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    colors: { gray: { 850: '#1f2937', 900: '#111827', 950: '#0b0f19' } },
+                    animation: { 'float': 'float 6s ease-in-out infinite' },
+                    keyframes: { float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-20px)' } } }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-950 text-white font-sans overflow-x-hidden">
+
+    <!-- 导航栏 -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-gray-800 bg-gray-950/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between p-4">
+            <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-bold">AI</div>
+                <span class="self-center text-xl font-bold whitespace-nowrap tracking-tight">CodeGuardian</span>
+            </a>
+            <div class="flex md:order-2 space-x-3 md:space-x-4 rtl:space-x-reverse">
+                <a href="login.html" class="text-gray-300 hover:text-white font-medium text-sm px-4 py-2 flex items-center transition-colors">登录</a>
+                <a href="register.html" class="text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:outline-none focus:ring-indigo-500/50 font-medium rounded-lg text-sm px-5 py-2 text-center transition-all shadow-[0_0_15px_rgba(79,70,229,0.4)]">免费试用</a>
+            </div>
+            <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1">
+                <ul class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-gray-800 rounded-lg md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0">
+                    <li><a href="#" class="block py-2 px-3 text-white bg-indigo-700 rounded md:bg-transparent md:text-indigo-400 md:p-0" aria-current="page">首页</a></li>
+                    <li><a href="#" class="block py-2 px-3 text-gray-400 hover:text-white md:p-0 transition-colors">功能</a></li>
+                    <li><a href="#" class="block py-2 px-3 text-gray-400 hover:text-white md:p-0 transition-colors">集成</a></li>
+                    <li><a href="#" class="block py-2 px-3 text-gray-400 hover:text-white md:p-0 transition-colors">价格</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <!-- 背景光效 -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-indigo-600/20 rounded-full blur-[120px] -z-10"></div>
+        <div class="absolute bottom-0 right-0 w-[600px] h-[400px] bg-purple-600/10 rounded-full blur-[100px] -z-10"></div>
+
+        <div class="px-4 mx-auto max-w-7xl text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-900/30 border border-indigo-500/30 text-indigo-300 text-xs font-medium mb-6">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                </span>
+                全新 GPT-4 引擎已上线
+            </div>
+            <h1 class="mb-6 text-4xl font-extrabold tracking-tight leading-none text-white md:text-6xl lg:text-7xl">
+                让 AI 成为您的 <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-500">顶级代码审查专家</span>
+            </h1>
+            <p class="mb-8 text-lg font-normal text-gray-400 lg:text-xl sm:px-16 lg:px-48">
+                自动检测 Bug、优化算法复杂度、修复安全漏洞。无缝集成 GitHub 与 GitLab，提升团队 50% 开发效率。
+            </p>
+            <div class="flex flex-col space-y-4 sm:flex-row sm:justify-center sm:space-y-0 sm:space-x-4">
+                <a href="register.html" class="inline-flex justify-center items-center py-3 px-6 text-base font-medium text-center text-white rounded-lg bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:ring-indigo-500/50 transition-all hover:scale-105">
+                    立即开始
+                    <svg class="w-3.5 h-3.5 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/></svg>
+                </a>
+                <a href="#" class="inline-flex justify-center items-center py-3 px-6 text-base font-medium text-center text-gray-300 rounded-lg border border-gray-700 hover:text-white hover:bg-gray-800 focus:ring-4 focus:ring-gray-800 transition-all">
+                    <i class="ri-play-circle-line mr-2 text-xl"></i> 观看演示
+                </a>
+            </div>
+            
+            <!-- 模拟 IDE 演示窗口 (Java 版本) -->
+            <div class="mt-16 relative mx-auto max-w-4xl animate-float">
+                <div class="relative rounded-xl bg-[#0d1117] border border-gray-700 shadow-2xl overflow-hidden">
+                    <div class="flex items-center px-4 py-2 border-b border-gray-800 bg-gray-900">
+                        <div class="flex space-x-2">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        </div>
+                        <div class="mx-auto text-xs text-gray-500 font-mono">Main.java — AI Review</div>
+                    </div>
+                    <div class="p-6 text-left font-mono text-sm overflow-hidden relative leading-relaxed">
+                        <!-- Code -->
+                        <div class="text-gray-400">public List&lt;Integer&gt; <span class="text-blue-400">processData</span>(List&lt;Integer&gt; data) {</div>
+                        <div class="pl-4 text-gray-500 opacity-50 line-through decoration-red-500 decoration-2">// List&lt;Integer&gt; res = new ArrayList&lt;&gt;();</div>
+                        <div class="pl-4 text-gray-500 opacity-50 line-through decoration-red-500 decoration-2">// for (Integer i : data) res.add(i * 2);</div>
+                        <div class="pl-4 text-green-400 bg-green-500/10 inline-block w-full border-l-2 border-green-500">
+                            return data.stream().map(i -> i * 2).toList(); 
+                            <span class="text-gray-500 ml-2 italic">// Stream API (Cleaner)</span>
+                        </div>
+                        <div class="text-gray-400">}</div>
+                        
+                        <!-- AI Popup -->
+                        <div class="absolute right-8 top-8 bg-gray-800/90 backdrop-blur border border-indigo-500/30 p-3 rounded-lg shadow-lg max-w-xs transform translate-x-4">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="ri-sparkling-fill text-indigo-400"></i>
+                                <span class="text-xs font-bold text-white">现代化建议</span>
+                            </div>
+                            <p class="text-xs text-gray-400">检测到传统循环。建议使用 Java Stream API，提升代码可读性并支持并行处理。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="py-20 bg-gray-900 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-white mb-4">全方位代码守护</h2>
+                <p class="text-gray-400">不仅是简单的语法检查，更是深度的逻辑分析</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-6 bg-gray-800/50 rounded-xl border border-gray-700 hover:border-indigo-500/50 transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-indigo-900/50 rounded-lg flex items-center justify-center text-indigo-400 mb-4 text-2xl"><i class="ri-shield-check-line"></i></div>
+                    <h3 class="text-xl font-bold text-white mb-2">安全漏洞扫描</h3>
+                    <p class="text-gray-400 text-sm">自动识别 SQL 注入、XSS 攻击等常见 Web 安全隐患，并在合并前拦截。</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="p-6 bg-gray-800/50 rounded-xl border border-gray-700 hover:border-purple-500/50 transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-purple-900/50 rounded-lg flex items-center justify-center text-purple-400 mb-4 text-2xl"><i class="ri-timer-flash-line"></i></div>
+                    <h3 class="text-xl font-bold text-white mb-2">性能瓶颈分析</h3>
+                    <p class="text-gray-400 text-sm">定位 N+1 查询、内存泄漏风险及高复杂度算法，保持应用如丝般顺滑。</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="p-6 bg-gray-800/50 rounded-xl border border-gray-700 hover:border-blue-500/50 transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-blue-900/50 rounded-lg flex items-center justify-center text-blue-400 mb-4 text-2xl"><i class="ri-git-merge-line"></i></div>
+                    <h3 class="text-xl font-bold text-white mb-2">自动 CI/CD 集成</h3>
+                    <p class="text-gray-400 text-sm">无缝接入 GitHub Actions 与 GitLab CI，代码提交即刻触发 AI 评审。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 py-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            <p>&copy; 2025 AI Code Guardian. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

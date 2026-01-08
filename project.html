@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作台 - AI Code Guardian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: { gray: { 850: '#1f2937', 900: '#111827', 950: '#0b0f19' } }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-950 text-gray-300 font-sans min-h-screen">
+
+    <!-- 顶部导航 -->
+    <nav class="h-16 bg-gray-900 border-b border-gray-800 px-6 flex items-center justify-between sticky top-0 z-50">
+        <div class="flex items-center gap-8">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">AI</div>
+                <span class="text-lg font-bold text-white tracking-wide">CodeGuardian</span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-medium">
+                <a href="#" class="text-white">概览</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">项目列表</a>
+                <a href="report.html" class="text-gray-400 hover:text-white transition-colors">统计报表</a>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="w-8 h-8 rounded-full bg-gray-800 hover:bg-gray-700 flex items-center justify-center transition-colors relative">
+                <i class="ri-notification-3-line"></i>
+                <span class="absolute top-1 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span>
+            </button>
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="w-8 h-8 rounded-full border border-gray-600" alt="Avatar">
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        
+        <!-- 欢迎栏 & 搜索 -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div>
+                <h1 class="text-2xl font-bold text-white">项目概览</h1>
+                <p class="text-gray-400 text-sm mt-1">您有 3 个项目需要关注，整体健康度良好。</p>
+            </div>
+            <div class="flex gap-3">
+                <div class="relative">
+                    <i class="ri-search-line absolute left-3 top-2.5 text-gray-500"></i>
+                    <input type="text" placeholder="搜索仓库..." class="bg-gray-900 border border-gray-800 text-sm rounded-lg pl-10 pr-4 py-2 w-64 focus:ring-1 focus:ring-indigo-500 focus:outline-none">
+                </div>
+                <button class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors">
+                    <i class="ri-add-line"></i> 新建项目
+                </button>
+            </div>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-5">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-xs uppercase font-semibold">总漏洞数</p>
+                        <h3 class="text-2xl font-bold text-white mt-1">24</h3>
+                        <span class="text-xs text-green-400 flex items-center mt-1"><i class="ri-arrow-down-line mr-1"></i> 较上周 -12%</span>
+                    </div>
+                    <div class="p-2 bg-indigo-500/10 rounded-lg text-indigo-400"><i class="ri-bug-line text-xl"></i></div>
+                </div>
+            </div>
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-5">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-xs uppercase font-semibold">待修复 (High)</p>
+                        <h3 class="text-2xl font-bold text-white mt-1">5</h3>
+                        <span class="text-xs text-red-400 flex items-center mt-1"><i class="ri-arrow-up-line mr-1"></i> 新增 2 个</span>
+                    </div>
+                    <div class="p-2 bg-red-500/10 rounded-lg text-red-400"><i class="ri-alarm-warning-line text-xl"></i></div>
+                </div>
+            </div>
+             <div class="bg-gray-900 border border-gray-800 rounded-xl p-5">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-xs uppercase font-semibold">今日扫描次数</p>
+                        <h3 class="text-2xl font-bold text-white mt-1">158</h3>
+                    </div>
+                    <div class="p-2 bg-green-500/10 rounded-lg text-green-400"><i class="ri-radar-line text-xl"></i></div>
+                </div>
+            </div>
+             <div class="bg-gray-900 border border-gray-800 rounded-xl p-5">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-gray-500 text-xs uppercase font-semibold">平均健康分</p>
+                        <h3 class="text-2xl font-bold text-white mt-1">86</h3>
+                    </div>
+                    <div class="p-2 bg-yellow-500/10 rounded-lg text-yellow-400"><i class="ri-heart-pulse-line text-xl"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 项目列表 Grid -->
+        <h2 class="text-lg font-bold text-white mb-4">活跃仓库</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Card 1: Backend API -->
+            <div class="bg-gray-900 border border-gray-800 rounded-xl hover:border-indigo-500/50 transition-all hover:shadow-lg hover:shadow-indigo-500/10 group cursor-pointer relative overflow-hidden">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded bg-blue-900/30 flex items-center justify-center text-blue-400">
+                                <i class="ri-server-line text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-medium group-hover:text-indigo-400 transition-colors">backend-payment-api</h3>
+                                <p class="text-xs text-gray-500">Python • Updated 2h ago</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-2xl font-bold text-yellow-400">B+</span>
+                            <span class="text-xs text-gray-500">Score: 78</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Bars -->
+                    <div class="space-y-3 mb-6">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-gray-400">Security</span>
+                                <span class="text-red-400">2 Critical</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-1.5">
+                                <div class="bg-red-500 h-1.5 rounded-full" style="width: 30%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-gray-400">Performance</span>
+                                <span class="text-green-400">Good</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-1.5">
+                                <div class="bg-green-500 h-1.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <a href="editor.html" class="flex-1 bg-gray-800 hover:bg-gray-700 text-white text-xs font-medium py-2 rounded text-center transition-colors">
+                            进入评审
+                        </a>
+                        <button class="px-3 bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white rounded transition-colors">
+                            <i class="ri-settings-line"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Frontend (Healthy) -->
+            <div class="bg-gray-900 border border-gray-800 rounded-xl hover:border-indigo-500/50 transition-all hover:shadow-lg hover:shadow-indigo-500/10 group cursor-pointer">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded bg-purple-900/30 flex items-center justify-center text-purple-400">
+                                <i class="ri-reactjs-line text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-medium group-hover:text-indigo-400 transition-colors">frontend-dashboard</h3>
+                                <p class="text-xs text-gray-500">TypeScript • Updated 5m ago</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-2xl font-bold text-green-400">A</span>
+                            <span class="text-xs text-gray-500">Score: 95</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center gap-2 p-2 bg-green-500/5 border border-green-500/10 rounded text-xs text-green-400">
+                            <i class="ri-check-double-line"></i> 代码质量优秀，无严重问题
+                        </div>
+                        <div class="text-xs text-gray-500 mt-2">
+                            上次扫描: 10分钟前 by CI/CD
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2 mt-auto">
+                        <a href="editor.html" class="flex-1 bg-gray-800 hover:bg-gray-700 text-white text-xs font-medium py-2 rounded text-center transition-colors">
+                            查看详情
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Legacy Service (Poor) -->
+            <div class="bg-gray-900 border border-gray-800 rounded-xl hover:border-indigo-500/50 transition-all hover:shadow-lg hover:shadow-indigo-500/10 group cursor-pointer opacity-80 hover:opacity-100">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded bg-orange-900/30 flex items-center justify-center text-orange-400">
+                                <i class="ri-database-2-line text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-medium group-hover:text-indigo-400 transition-colors">legacy-auth-service</h3>
+                                <p class="text-xs text-gray-500">Java • Updated 3d ago</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-2xl font-bold text-red-500">D</span>
+                            <span class="text-xs text-gray-500">Score: 45</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2 mb-6 text-xs">
+                        <div class="flex items-center text-red-400 gap-2">
+                            <i class="ri-close-circle-line"></i> 5 Critical Vulnerabilities
+                        </div>
+                        <div class="flex items-center text-yellow-400 gap-2">
+                            <i class="ri-alert-line"></i> 12 Code Smells
+                        </div>
+                        <div class="flex items-center text-gray-500 gap-2">
+                            <i class="ri-time-line"></i> 需要立即重构
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <a href="editor.html" class="flex-1 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 text-xs font-medium py-2 rounded text-center transition-colors">
+                            修复建议
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
